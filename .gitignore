@@ -9,3 +9,8 @@ pg_hba.conf
 pg_hba.conf.backup
 
 backend/sial.db
+
+# Respaldos locales: no publicar en GitHub
+*.zip
+backend/*respaldo*.db
+backend/**/*_respaldo*

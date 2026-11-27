@@ -57,7 +57,12 @@ function escaparHTML(valor) {
 function formatearFecha(fecha) {
     if (!fecha) return "Sin fecha";
 
-    return new Date(fecha).toLocaleString("es-MX", {
+    const fechaUTC = /(?:Z|[+-]\d{2}:\d{2})$/.test(fecha)
+        ? fecha
+        : `${fecha}Z`;
+
+    return new Date(fechaUTC).toLocaleString("es-MX", {
+        timeZone: "America/Mexico_City",
         dateStyle: "short",
         timeStyle: "short"
     });

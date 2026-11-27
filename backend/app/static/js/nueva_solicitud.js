@@ -6,21 +6,23 @@ formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const datos = {
-        titulo: document.getElementById("titulo").value.trim(),
-        tipo_documento: document.getElementById("tipo_documento").value,
-        solicitante: document.getElementById("solicitante").value.trim(),
-        descripcion: document.getElementById("descripcion").value.trim()
-    };
+    titulo: document.getElementById("titulo").value.trim(),
+    tipo_documento: document.getElementById("tipo_documento").value,
+    urgencia: document.getElementById("urgencia").value,
+    solicitante: document.getElementById("solicitante").value.trim(),
+    descripcion: document.getElementById("descripcion").value.trim()
+};
 
     if (
-        !datos.titulo ||
-        !datos.tipo_documento ||
-        !datos.solicitante ||
-        !datos.descripcion
-    ) {
-        mensaje.textContent = "Completa todos los campos obligatorios.";
-        return;
-    }
+    !datos.titulo ||
+    !datos.tipo_documento ||
+    !datos.urgencia ||
+    !datos.solicitante ||
+    !datos.descripcion
+) {
+    mensaje.textContent = "Completa todos los campos obligatorios.";
+    return;
+}
 
     const boton = formulario.querySelector('button[type="submit"]');
 
@@ -51,7 +53,11 @@ formulario.addEventListener("submit", async (event) => {
         formulario.reset();
 
         setTimeout(() => {
-            window.location.href = "/gestion-solicitudes";
+            if (document.body.dataset.rol === "solicitante") {
+                window.location.href = "/mis-solicitudes";
+            } else {
+                window.location.href = "/gestion-solicitudes";
+            }
         }, 1500);
 
     } catch (error) {

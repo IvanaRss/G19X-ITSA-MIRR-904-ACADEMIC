@@ -23,7 +23,7 @@ async function cargarSolicitudes() {
 
         tabla.innerHTML = `
             <tr>
-                <td colspan="7">Error al cargar las solicitudes.</td>
+                <td colspan="9">Error al cargar las solicitudes.</td>
             </tr>
         `;
     }
@@ -101,6 +101,8 @@ function mostrarSolicitudes() {
                 <td>${escaparHTML(solicitud.tipo_documento)}</td>
                 <td>${escaparHTML(solicitud.solicitante)}</td>
                 <td>${escaparHTML(fecha)}</td>
+                <td>${escaparHTML(solicitud.urgencia || "Media")}</td>
+                <td>${escaparHTML(solicitud.prioridad || "Media")}</td>
                 <td>
                     <span class="status ${escaparHTML(solicitud.estado)}">
                         ${escaparHTML(formatearEstado(solicitud.estado))}

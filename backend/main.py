@@ -2,7 +2,14 @@
 from datetime import datetime, timezone
 from enum import Enum
 from uuid import uuid4
+import os
 
+from starlette.middleware.sessions import SessionMiddleware
+from app.routes.auth import (
+    router as auth_router,
+    obtener_usuario_actual,
+    requiere_roles,
+)
 from fastapi import FastAPI, HTTPException, Depends
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -19,6 +26,19 @@ app = FastAPI(
     description="API para gestionar solicitudes de aprobación de documentos legales.",
     version="0.2.0",
 )
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY or len(SECRET_KEY) < 40:
+    raise RuntimeError("SECRET_KEY no est? configurada correctamente.")
+
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SECRET_KEY,
+    same_site="lax",
+    https_only=False,
+)
+
+app.include_router(auth_router)
 
 
 @app.on_event("startup")
@@ -45,9 +65,9 @@ class Estado(str, Enum):
 class SolicitudCrear(BaseModel):
     titulo: str = Field(min_length=3, max_length=150)
     tipo_documento: str = Field(min_length=2, max_length=80)
+    urgencia: str = Field(pattern="^(baja|media|alta)$")
     descripcion: str = Field(min_length=5, max_length=1000)
     solicitante: str = Field(min_length=2, max_length=120)
-
 
 class DecisionSolicitud(BaseModel):
     estado: Estado
@@ -59,6 +79,7 @@ def convertir_solicitud(solicitud):
         "id": solicitud.id,
         "titulo": solicitud.titulo,
         "tipo_documento": solicitud.tipo_documento,
+        "urgencia": solicitud.urgencia,
         "descripcion": solicitud.descripcion,
         "solicitante": solicitud.solicitante,
         "estado": solicitud.estado,
@@ -77,17 +98,38 @@ def convertir_solicitud(solicitud):
 
 
 @app.get("/", include_in_schema=False)
-def inicio(request: Request):
+def inicio(
+    request: Request,
+    usuario=Depends(requiere_roles("administrador", "revisor_legal")),
+):
     return templates.TemplateResponse(
         request=request,
         name="dashboard.html",
-        context={}
+               context={
+            "usuario": usuario,
+            "rol": usuario.rol,
+            "nombre": usuario.nombre,
+        }
     )
-
-
-
+@app.get("/nueva-solicitud", include_in_schema=False)
+def pagina_nueva_solicitud(
+    request: Request,
+    usuario=Depends(requiere_roles("administrador", "solicitante")),
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="nueva_solicitud.html",
+        context={
+            "usuario": usuario,
+            "rol": usuario.rol,
+            "nombre": usuario.nombre,
+        }
+    )
 @app.get("/gestion-solicitudes", include_in_schema=False)
-def pagina_solicitudes(request: Request):
+def pagina_solicitudes(
+    request: Request,
+    usuario=Depends(requiere_roles("administrador", "revisor_legal")),
+):
     return templates.TemplateResponse(
         request=request,
         name="solicitudes.html",
@@ -95,7 +137,10 @@ def pagina_solicitudes(request: Request):
     )
 
 @app.get("/revision-legal", include_in_schema=False)
-def pagina_revision(request: Request):
+def pagina_revision(
+    request: Request,
+    usuario=Depends(requiere_roles("administrador", "revisor_legal")),
+):
     return templates.TemplateResponse(
         request=request,
         name="revision_legal.html",
@@ -104,22 +149,34 @@ def pagina_revision(request: Request):
 
 
 @app.get("/historial", include_in_schema=False)
-def pagina_historial(request: Request):
+def pagina_historial(
+    request: Request,
+    usuario=Depends(requiere_roles("administrador", "revisor_legal")),
+):
     return templates.TemplateResponse(
         request=request,
         name="historial.html",
         context={}
     )
-@app.get("/nueva-solicitud", include_in_schema=False)
-def pagina_nueva_solicitud(request: Request):
+@app.get("/mis-solicitudes", include_in_schema=False)
+def pagina_mis_solicitudes(
+    request: Request,
+    usuario=Depends(requiere_roles("solicitante")),
+):
     return templates.TemplateResponse(
         request=request,
-        name="nueva_solicitud.html",
-        context={}
+        name="mis_solicitudes.html",
+        context={
+            "usuario": usuario,
+            "rol": usuario.rol,
+            "nombre": usuario.nombre,
+        }
     )
-
 @app.get("/api/historial")
-def listar_historial(db: Session = Depends(get_db)):
+def listar_historial(
+    usuario=Depends(requiere_roles("administrador", "revisor_legal")),
+    db: Session = Depends(get_db),
+):
     movimientos = (
         db.query(models.Historial)
         .order_by(models.Historial.fecha.desc())
@@ -141,17 +198,19 @@ def listar_historial(db: Session = Depends(get_db)):
 @app.post("/solicitudes", status_code=201)
 def crear_solicitud(
     datos: SolicitudCrear,
-    db: Session = Depends(get_db)
+    usuario=Depends(requiere_roles("administrador", "solicitante")),
+    db: Session = Depends(get_db),
 ):
     solicitud = models.Solicitud(
         id=str(uuid4()),
         titulo=datos.titulo,
         tipo_documento=datos.tipo_documento,
         descripcion=datos.descripcion,
-        solicitante=datos.solicitante,
+        solicitante=usuario.nombre,	    usuario_id=usuario.id,
         estado=Estado.PENDIENTE.value,
+        urgencia=datos.urgencia,
         riesgo="medio",
-        prioridad="media",
+        prioridad=datos.urgencia,
     )
 
     db.add(solicitud)
@@ -159,6 +218,7 @@ def crear_solicitud(
 
     movimiento = models.Historial(
         solicitud_id=solicitud.id,
+	    usuario_id=usuario.id,
         accion="Solicitud creada",
         observaciones="Registro inicial",
     )
@@ -171,7 +231,10 @@ def crear_solicitud(
 
 
 @app.get("/solicitudes")
-def listar_solicitudes(db: Session = Depends(get_db)):
+def listar_solicitudes(
+    usuario=Depends(requiere_roles("administrador", "revisor_legal")),
+    db: Session = Depends(get_db),
+):
     solicitudes = (
         db.query(models.Solicitud)
         .order_by(models.Solicitud.fecha_creacion.desc())
@@ -180,11 +243,24 @@ def listar_solicitudes(db: Session = Depends(get_db)):
 
     return [convertir_solicitud(s) for s in solicitudes]
 
+@app.get("/api/mis-solicitudes")
+def listar_mis_solicitudes(
+    usuario=Depends(requiere_roles("solicitante")),
+    db: Session = Depends(get_db),
+):
+    solicitudes = (
+        db.query(models.Solicitud)
+        .filter(models.Solicitud.usuario_id == usuario.id)
+        .order_by(models.Solicitud.fecha_creacion.desc())
+        .all()
+    )
 
+    return [convertir_solicitud(s) for s in solicitudes]
 @app.get("/solicitudes/{solicitud_id}")
 def consultar_solicitud(
     solicitud_id: str,
-    db: Session = Depends(get_db)
+    usuario=Depends(requiere_roles("administrador", "revisor_legal")),
+    db: Session = Depends(get_db),
 ):
     solicitud = db.query(models.Solicitud).filter(
         models.Solicitud.id == solicitud_id
@@ -203,7 +279,8 @@ def consultar_solicitud(
 def decidir_solicitud(
     solicitud_id: str,
     decision: DecisionSolicitud,
-    db: Session = Depends(get_db)
+    usuario=Depends(requiere_roles("administrador", "revisor_legal")),
+    db: Session = Depends(get_db),
 ):
     solicitud = db.query(models.Solicitud).filter(
         models.Solicitud.id == solicitud_id
@@ -236,11 +313,11 @@ def decidir_solicitud(
     solicitud.estado = decision.estado.value
 
     movimiento = models.Historial(
-        solicitud_id=solicitud.id,
-        accion=f"Solicitud {decision.estado.value}",
-        observaciones=decision.observaciones,
-    )
-
+    solicitud_id=solicitud.id,
+    usuario_id=usuario.id,
+    accion=f"Solicitud {decision.estado.value}",
+    observaciones=decision.observaciones,
+)
     db.add(movimiento)
     db.commit()
     db.refresh(solicitud)

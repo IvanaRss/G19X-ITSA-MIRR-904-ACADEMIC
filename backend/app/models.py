@@ -33,6 +33,9 @@ class Usuario(Base):
     historial: Mapped[list["Historial"]] = relationship(
         back_populates="usuario"
     )
+    solicitudes: Mapped[list["Solicitud"]] = relationship(
+        back_populates="usuario"
+    )
 
 
 class Solicitud(Base):
@@ -49,6 +52,9 @@ class Solicitud(Base):
     estado: Mapped[str] = mapped_column(
         String(30), default="pendiente"
     )
+    urgencia: Mapped[str] = mapped_column(
+    String(30), default="media"
+    )
     riesgo: Mapped[str] = mapped_column(
         String(30), default="medio"
     )
@@ -63,6 +69,15 @@ class Solicitud(Base):
     historial: Mapped[list["Historial"]] = relationship(
         back_populates="solicitud",
         cascade="all, delete-orphan"
+    )
+    usuario_id: Mapped[int | None] = mapped_column(
+        ForeignKey("usuarios.id"),
+        nullable=True,
+        index=True
+    )
+
+    usuario: Mapped["Usuario | None"] = relationship(
+        back_populates="solicitudes"
     )
 
 

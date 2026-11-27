@@ -926,3 +926,30 @@ footer {
         width: 100%;
     }
 }
+.sidebar-bottom {
+    margin-top: auto;
+    width: 100%;
+    padding-top: 15px;
+}
+
+.logout-button {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #C5D0DE;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logout-button:hover {
+    background: #203A58;
+    color: #FFFFFF;
+}
+
+.sidebar-bottom form {
+    width: 100%;
+}
