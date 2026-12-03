@@ -1,148 +1,356 @@
 ﻿# Manual de usuario de SIAL
 
+
+
 **Sistema Inteligente de Aprobaciones Legales**
-**Versión:** 0.2.0
-**Fecha:** Noviembre de 2026
 
-## 1. Introducción
 
-Este manual explica el funcionamiento de SIAL y las actividades disponibles para cada tipo de usuario.
 
-## 2. Acceso a la aplicación
+**Version:** 0.2.0
 
-1. Abrir un navegador web.
-2. Introducir la dirección de SIAL.
-3. Ingresar las credenciales correspondientes.
-4. Seleccionar la opción para iniciar sesión.
-5. Esperar a que aparezca el panel principal.
 
-**[Insertar captura 1: Inicio de sesión]**
+
+**Fecha:** Diciembre de 2026
+
+
+
+## 1. Introduccion
+
+
+
+Este manual explica el funcionamiento de SIAL y las actividades disponibles para cada tipo de usuario: administrador, revisor legal y solicitante.
+
+
+
+## 2. Acceso a la aplicacion
+
+
+
+1\. Abrir un navegador web.
+
+2\. Introducir la direccion de SIAL.
+
+3\. Ingresar las credenciales correspondientes.
+
+4\. Seleccionar la opcion para iniciar sesion.
+
+5\. Esperar a que aparezca el panel principal.
+
+
+
+**\[Insertar captura 1: Inicio de sesion]**
+
+
 
 ## 3. Panel principal
 
-El panel principal permite navegar por las opciones disponibles según el rol del usuario.
 
-**[Insertar captura 2: Panel principal]**
+
+El panel principal permite navegar por las opciones disponibles segun el rol del usuario.
+
+
+
+**\[Insertar captura 2: Panel principal]**
+
+
 
 ## 4. Administrador
 
-El administrador puede acceder a los principales apartados de SIAL.
+
+
+El administrador puede acceder a las funciones administrativas habilitadas para su rol.
+
+
 
 ### 4.1 Nueva solicitud
 
-1. Seleccionar «Nueva solicitud».
-2. Escribir el título del documento.
-3. Seleccionar el tipo de documento.
-4. Introducir la descripción.
-5. Seleccionar el nivel de urgencia.
-6. Registrar la solicitud.
 
-**[Insertar captura 3: Formulario de nueva solicitud]**
 
-### 4.2 Gestión de solicitudes
+1\. Seleccionar "Nueva solicitud".
 
-Permite consultar las solicitudes registradas y revisar su información.
+2\. Escribir el titulo del documento.
 
-**[Insertar captura 4: Gestión de solicitudes]**
+3\. Seleccionar el tipo de documento.
 
-### 4.3 Revisión legal
+4\. Introducir la descripcion.
 
-Permite acceder al apartado de revisión y consultar las solicitudes para registrar decisiones, de acuerdo con los permisos disponibles.
+5\. Seleccionar el nivel de urgencia.
 
-**[Insertar captura 5: Revisión legal]**
+6\. Registrar la solicitud.
+
+
+
+Al registrarse, la aplicacion determina automaticamente un nivel de riesgo y prioridad mediante reglas predefinidas.
+
+
+
+**\[Insertar captura 3: Formulario de nueva solicitud]**
+
+
+
+### 4.2 Gestion de solicitudes
+
+
+
+Permite consultar las solicitudes registradas y revisar la informacion disponible de acuerdo con los permisos asignados.
+
+
+
+**\[Insertar captura 4: Gestion de solicitudes]**
+
+
+
+### 4.3 Revision legal
+
+
+
+Permite acceder a las funciones de revision disponibles segun los permisos del usuario.
+
+
+
+**\[Insertar captura 5: Revision legal]**
+
+
 
 ### 4.4 Historial
 
-Permite consultar las acciones realizadas durante el proceso de aprobación.
 
-**[Insertar captura 6: Historial]**
+
+Permite consultar las acciones realizadas durante el proceso de aprobacion, incluyendo usuarios responsables, observaciones y fechas.
+
+
+
+**\[Insertar captura 6: Historial]**
+
+
 
 ## 5. Revisor legal
 
-El revisor legal puede consultar solicitudes y registrar decisiones.
+
+
+El revisor legal puede consultar las solicitudes y registrar decisiones de aprobacion o rechazo.
+
+
 
 ### 5.1 Consultar solicitudes
 
-1. Iniciar sesión.
-2. Acceder a gestión de solicitudes.
-3. Identificar la solicitud que se desea revisar.
-4. Consultar sus datos.
+
+
+1\. Iniciar sesion.
+
+2\. Acceder a la gestion de solicitudes.
+
+3\. Identificar la solicitud que se desea revisar.
+
+4\. Consultar sus datos, urgencia, riesgo y prioridad.
+
+
 
 ### 5.2 Aprobar una solicitud
 
-1. Abrir la solicitud correspondiente.
-2. Revisar la información disponible.
-3. Seleccionar la opción de aprobación.
-4. Registrar la observación correspondiente, cuando proceda.
-5. Confirmar la decisión.
+
+
+1\. Abrir la solicitud correspondiente.
+
+2\. Revisar la informacion disponible.
+
+3\. Seleccionar la opcion de aprobacion.
+
+4\. Registrar las observaciones correspondientes, cuando proceda.
+
+5\. Confirmar la decision.
+
+
 
 ### 5.3 Rechazar una solicitud
 
-1. Abrir la solicitud correspondiente.
-2. Revisar la información.
-3. Seleccionar la opción de rechazo.
-4. Escribir una observación que explique la decisión.
-5. Confirmar el rechazo.
 
-**[Insertar captura 7: Decisión de revisión]**
+
+1\. Abrir la solicitud correspondiente.
+
+2\. Revisar la informacion.
+
+3\. Seleccionar la opcion de rechazo.
+
+4\. Escribir una observacion que explique la decision.
+
+5\. Confirmar el rechazo.
+
+
+
+**\[Insertar captura 7: Decision de revision]**
+
+
 
 ## 6. Solicitante
 
+
+
 El solicitante puede registrar solicitudes y consultar sus propios documentos.
+
+
 
 ### 6.1 Registrar una solicitud
 
-1. Iniciar sesión.
-2. Seleccionar «Nueva solicitud».
-3. Completar los campos solicitados.
-4. Seleccionar el nivel de urgencia.
-5. Registrar la solicitud.
+
+
+1\. Iniciar sesion.
+
+2\. Seleccionar "Nueva solicitud".
+
+3\. Completar los campos solicitados.
+
+4\. Seleccionar el nivel de urgencia.
+
+5\. Registrar la solicitud.
+
+
+
+La aplicacion asigna automaticamente una clasificacion de riesgo y prioridad.
+
+
 
 ### 6.2 Consultar mis solicitudes
 
-1. Seleccionar «Mis solicitudes».
-2. Consultar los documentos registrados.
-3. Revisar el estado de cada solicitud.
-4. Dar seguimiento al resultado de la revisión.
 
-**[Insertar captura 8: Mis solicitudes]**
+
+1\. Seleccionar "Mis solicitudes".
+
+2\. Consultar los documentos registrados.
+
+3\. Revisar el estado de cada solicitud.
+
+4\. Dar seguimiento al resultado de la revision.
+
+
+
+**\[Insertar captura 8: Mis solicitudes]**
+
+
 
 ## 7. Estados de las solicitudes
 
-| Estado | Descripción |
+
+
+| Estado | Descripcion |
+
 |---|---|
-| Pendiente | Solicitud registrada que espera revisión. |
-| En revisión | Solicitud en proceso de evaluación. |
-| Aprobada | Solicitud con decisión favorable. |
-| Rechazada | Solicitud que recibió una decisión desfavorable. |
+
+| Pendiente | Solicitud registrada que espera revision. |
+
+| En revision | Solicitud en proceso de evaluacion. |
+
+| Aprobada | Solicitud con decision favorable. |
+
+| Rechazada | Solicitud que recibio una decision desfavorable. |
+
+
 
 ## 8. Niveles de urgencia
 
-| Nivel | Descripción |
+
+
+| Nivel | Descripcion |
+
 |---|---|
-| Baja | Prioridad baja. |
-| Media | Prioridad intermedia. |
-| Alta | Requiere mayor atención. |
 
-## 9. Cierre de sesión
+| Baja | Nivel de urgencia bajo. |
 
-1. Localizar la opción «Cerrar sesión».
-2. Seleccionarla.
-3. Verificar que la aplicación regrese a la pantalla de inicio de sesión.
+| Media | Nivel de urgencia intermedio. |
 
-**[Insertar captura 9: Cierre de sesión]**
+| Alta | Requiere mayor atencion. |
 
-## 10. Recomendaciones
+
+
+## 9. Clasificacion de riesgo y prioridad
+
+
+
+SIAL utiliza reglas predefinidas para analizar el tipo de documento, su descripcion y el nivel de urgencia.
+
+
+
+### 9.1 Niveles de riesgo
+
+
+
+| Nivel | Descripcion |
+
+|---|---|
+
+| Bajo | La solicitud no presenta coincidencias relevantes con las reglas de riesgo alto o medio. |
+
+| Medio | La solicitud contiene elementos que requieren atencion adicional. |
+
+| Alto | La solicitud contiene elementos identificados como de mayor riesgo. |
+
+
+
+### 9.2 Niveles de prioridad
+
+
+
+| Nivel | Descripcion |
+
+|---|---|
+
+| Baja | No se identifican condiciones que eleven la prioridad. |
+
+| Media | Se identifican condiciones que requieren seguimiento. |
+
+| Alta | La urgencia o el riesgo justifican mayor prioridad. |
+
+
+
+La clasificacion es automatica y se basa en reglas; no utiliza un modelo de inteligencia artificial entrenado. La clasificacion sirve como apoyo para la revision y no sustituye la decision del revisor legal.
+
+
+
+## 10. Cierre de sesion
+
+
+
+1\. Localizar la opcion "Cerrar sesion".
+
+2\. Seleccionarla.
+
+3\. Verificar que la aplicacion regrese a la pantalla de inicio de sesion.
+
+
+
+**\[Insertar captura 9: Cierre de sesion]**
+
+
+
+## 11. Recomendaciones
+
+
 
 - Mantener las credenciales protegidas.
-- Introducir información clara y completa.
+
+- Introducir informacion clara y completa.
+
 - Seleccionar correctamente el nivel de urgencia.
+
 - Revisar cuidadosamente los documentos antes de tomar decisiones.
+
 - Registrar observaciones claras.
-- Cerrar sesión al terminar.
 
-## 11. Consideraciones finales
+- Consultar el historial cuando sea necesario.
 
-Las funciones disponibles dependen del rol asignado a cada cuenta. Si un apartado no está disponible, se deben verificar los permisos correspondientes.
+- Cerrar sesion al terminar.
 
-Este manual describe las funciones implementadas en SIAL versión 0.2.0.
+
+
+## 12. Consideraciones finales
+
+
+
+Las funciones disponibles dependen del rol asignado a cada cuenta. Si un apartado no esta disponible, se deben verificar los permisos correspondientes.
+
+
+
+Este manual describe las funciones implementadas en SIAL version 0.2.0.
+
+
+
