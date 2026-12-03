@@ -14,3 +14,6 @@ backend/sial.db
 *.zip
 backend/*respaldo*.db
 backend/**/*_respaldo*
+
+# Bases de datos locales: no publicar en GitHub
+*.db
