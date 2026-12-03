@@ -81,27 +81,30 @@ function mostrarSolicitudes() {
             ? new Date(solicitud.fecha_creacion).toLocaleDateString("es-MX")
             : "Sin fecha";
 
-        return `
-            <tr>
-                <td>${escaparHTML(solicitud.titulo)}</td>
-                <td>${escaparHTML(solicitud.tipo_documento)}</td>
-                <td>${escaparHTML(fecha)}</td>
-                <td>${escaparHTML(solicitud.urgencia || "media")}</td>
-                <td>${escaparHTML(solicitud.prioridad || "media")}</td>
-                <td>
-                    <span class="status ${escaparHTML(solicitud.estado)}">
-                        ${escaparHTML(formatearEstado(solicitud.estado))}
-                    </span>
-                </td>
-                <td>
-                    <button class="btn-view" type="button"
-                        data-id="${escaparHTML(solicitud.id)}"
-                        title="Ver detalles">
-                        <i class="fas fa-eye"></i>
-                    </button>
-                </td>
-            </tr>
-        `;
+
+return `
+    <tr>
+        <td>${escaparHTML(solicitud.titulo)}</td>
+        <td>${escaparHTML(solicitud.tipo_documento)}</td>
+        <td>${escaparHTML(fecha)}</td>
+        <td>${escaparHTML(solicitud.urgencia || "media")}</td>
+        <td>${escaparHTML(solicitud.riesgo || "Sin evaluar")}</td>
+        <td>${escaparHTML(solicitud.prioridad || "media")}</td>
+        <td>
+            <span class="status ${escaparHTML(solicitud.estado)}">
+                ${escaparHTML(formatearEstado(solicitud.estado))}
+            </span>
+        </td>
+        <td>
+            <button class="btn-view" type="button"
+                data-id="${escaparHTML(solicitud.id)}"
+                title="Ver detalles">
+                <i class="fas fa-eye"></i>
+            </button>
+        </td>
+    </tr>
+`;
+
     }).join("");
 }
 
