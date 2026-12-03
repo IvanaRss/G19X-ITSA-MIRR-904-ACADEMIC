@@ -1,10 +1,11 @@
-﻿from uuid import uuid4
+from uuid import uuid4
 from secrets import token_urlsafe
 
 from pwdlib import PasswordHash
 
 from app.database import SessionLocal
 from app.models import Usuario, Solicitud, Historial
+from app.clasificacion import calcular_riesgo_prioridad
 
 
 USUARIOS_DEMO = [
@@ -105,6 +106,12 @@ def main():
         solicitante = usuarios["solicitante"]
 
         for datos in SOLICITUDES_DEMO:
+            riesgo, prioridad = calcular_riesgo_prioridad(
+                datos["tipo_documento"],
+                datos["descripcion"],
+                datos["urgencia"],
+            )
+
             existente = (
                 db.query(Solicitud)
                 .filter(Solicitud.titulo == datos["titulo"])
@@ -112,7 +119,9 @@ def main():
             )
 
             if existente:
-                print(f"Solicitud existente: {datos['titulo']}")
+                existente.riesgo = riesgo
+                existente.prioridad = prioridad
+                print(f"Solicitud actualizada: {datos['titulo']}")
                 continue
 
             solicitud = Solicitud(
@@ -124,8 +133,8 @@ def main():
                 usuario_id=solicitante.id,
                 estado="pendiente",
                 urgencia=datos["urgencia"],
-                riesgo=datos["riesgo"],
-                prioridad=datos["prioridad"],
+                riesgo=riesgo,
+                prioridad=prioridad,
             )
 
             db.add(solicitud)

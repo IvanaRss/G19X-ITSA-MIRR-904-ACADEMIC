@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 
 from app.database import Base, engine, get_db
 from app import models
+from app.clasificacion import calcular_riesgo_prioridad
 
 from pathlib import Path
 from fastapi import Request
@@ -194,61 +195,6 @@ def listar_historial(
         }
         for movimiento in movimientos
     ]
-def calcular_riesgo_prioridad(tipo_documento, descripcion, urgencia):
-    texto = f"{tipo_documento} {descripcion}".lower()
-
-    palabras_alto_riesgo = [
-        "demanda",
-        "litigio",
-        "incumplimiento",
-        "sancion",
-        "sanción",
-        "penal",
-        "indemnizacion",
-        "indemnización",
-        "rescisión",
-        "rescision",
-        "terminación",
-        "terminacion",
-        "confidencial",
-        "datos personales",
-        "propiedad intelectual"
-    ]
-
-    palabras_riesgo_medio = [
-        "contrato",
-        "convenio",
-        "obligacion",
-        "obligación",
-        "pago",
-        "plazo",
-        "renovacion",
-        "renovación",
-        "responsabilidad",
-        "juridico",
-        "jurídico"
-    ]
-
-    if any(palabra in texto for palabra in palabras_alto_riesgo):
-        riesgo = "alto"
-    elif (
-        any(palabra in texto for palabra in palabras_riesgo_medio)
-        or tipo_documento.lower() in ["contrato", "convenio", "documento jurídico"]
-    ):
-        riesgo = "medio"
-    else:
-        riesgo = "bajo"
-
-    if riesgo == "alto" or urgencia == "alta":
-        prioridad = "alta"
-    elif riesgo == "medio" or urgencia == "media":
-        prioridad = "media"
-    else:
-        prioridad = "baja"
-
-    return riesgo, prioridad
-
-
 @app.post("/solicitudes", status_code=201)
 def crear_solicitud(
     datos: SolicitudCrear,
